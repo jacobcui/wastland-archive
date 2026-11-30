@@ -8,9 +8,9 @@
 
 [English](../README.md) | 简体中文
 
-![废土馆藏首页](../docs/home-zh.png)
+![废土馆藏首页](../docs/home-zh.jpg)
 
-![版本更新对话框](../docs/update-dialog.png)
+![版本更新对话框](../docs/update-dialog.jpg)
 
 ## 主要特性
 
@@ -39,19 +39,19 @@
 
 ### PDF 阅读
 
-![PDF 阅读](../docs/pdf-viewer.png)
+![PDF 阅读](../docs/pdf-viewer.jpg)
 
 示例：[sample10.pdf](https://samplelib.com/pdf/sample10.pdf)（来自 samplelib.com）。
 
-![示例 PDF](../docs/sample-pdf.png)
+![示例 PDF](../docs/sample-pdf.jpg)
 
 ### 图片浏览
 
-![图片浏览](../docs/image-browser.png)
+![图片浏览](../docs/image-browser.jpg)
 
 ### Media
 
-![Media 插件介绍图 — 示例视频](../docs/sample-mp4.png)
+![Media 插件介绍图 — 示例视频](../docs/sample-mp4.jpg)
 
 - **播放历史**：右侧列出最近播放的 8 个媒体及进度，点击即可从上次位置继续；已播完的从头开始。点击 × 只从历史移除，不删除文件。
 - **每个文件独立记忆播放位置**：切换媒体、离开插件或重启 App 后，再次打开会从上次位置继续；已经播完的文件从开头开始。
@@ -71,13 +71,13 @@
 
 > **1.1.8 升级说明。** 媒体库索引已从浏览器 IndexedDB 移到服务端。旧浏览器条目无法自动迁移，因为浏览器不会暴露绝对路径。请点击一次 **添加目录路径**，粘贴媒体根目录（例如 `/Volumes/MYBAK2/Movies`）；服务端扫描后，所有浏览器共用同一份媒体库。
 
-![Media 播放历史](../docs/media-history.png)
+![Media 播放历史](../docs/media-history.jpg)
 
-![添加媒体目录：路径或选择器](../docs/folder-picker.png)
+![添加媒体目录：路径或选择器](../docs/folder-picker.jpg)
 
-![Media 文件信息与路径](../docs/media-info.png)
+![Media 文件信息与路径](../docs/media-info.jpg)
 
-![视频字幕](../docs/media-subtitle.png)
+![视频字幕](../docs/media-subtitle.jpg)
 
 ### 粒子可视化
 
@@ -85,8 +85,8 @@
 
 示例：本地有声书章节 book1_chapter01.mp3。
 
-![粒子可视化](../docs/media-particles.png)
-![粒子可视化全屏](../docs/media-particles-fullscreen.png)
+![粒子可视化](../docs/media-particles.jpg)
+![粒子可视化全屏](../docs/media-particles-fullscreen.jpg)
 
 ## 废土背景
 
@@ -112,11 +112,11 @@
 
 点击右上角「背景」即可选择、上传、删除、恢复默认。
 
-![背景选择器](../docs/background-picker-en.png)
-![锈色加油站背景](../docs/background-rust-pump.png)
+![背景选择器](../docs/background-picker-en.jpg)
+![锈色加油站背景](../docs/background-rust-pump.jpg)
 
-![插件内页背景](../docs/background-inner-pdf.png)
-![无背景图片](../docs/background-none.png)
+![插件内页背景](../docs/background-inner-pdf.jpg)
+![无背景图片](../docs/background-none.jpg)
 
 ## Web 快速开始
 
@@ -171,7 +171,7 @@ release/native/Wasteland-Archive-mac-x64-1.4.0.zip
 - 未做 Apple notarization；从网络下载后被 Gatekeeper 拦截时，右键 → 打开，或执行：
   xattr -dr com.apple.quarantine "废土馆藏.app"
 
-![原生 App](../docs/native-app.png)
+![原生 App](../docs/native-app.jpg)
 
 ## Windows 便携版
 

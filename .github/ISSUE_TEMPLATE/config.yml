@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download the latest release
+    url: https://github.com/jacobcui/wastland-archive/releases/latest
+    about: macOS (Apple Silicon / Intel) and Windows x64 builds.
+  - name: Setup and troubleshooting
+    url: https://github.com/jacobcui/wastland-archive#troubleshooting
+    about: Common install, Gatekeeper, SmartScreen and transcoding issues.
+  - name: Questions and ideas
+    url: https://github.com/jacobcui/wastland-archive/issues/new?labels=question
+    about: Ask a question or share how you use Wasteland Archive.

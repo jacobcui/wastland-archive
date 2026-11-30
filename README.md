@@ -1,16 +1,48 @@
-# Wasteland Archive · 废土馆藏
+<div align="center">
 
-<p align="center"><img src="src/assets/logo-wordmark.png" alt="Wasteland Archive logo" width="440" /></p>
+<img src="src/assets/logo-wordmark.png" alt="Wasteland Archive logo" width="440" />
+
+**A private, offline-first media library for your own machine.**
+Read magazines, PDFs and EPUBs · browse image folders · play any video · nothing leaves your disk.
+
+[![Release](https://img.shields.io/github/v/release/jacobcui/wastland-archive?style=flat-square&color=orange&label=release)](https://github.com/jacobcui/wastland-archive/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/jacobcui/wastland-archive/total?style=flat-square&color=brightgreen&label=downloads)](https://github.com/jacobcui/wastland-archive/releases)
+[![Stars](https://img.shields.io/github/stars/jacobcui/wastland-archive?style=flat-square&color=yellow&label=stars)](https://github.com/jacobcui/wastland-archive/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/jacobcui/wastland-archive?style=flat-square&label=updated)](https://github.com/jacobcui/wastland-archive/commits/main)
+[![License](https://img.shields.io/github/license/jacobcui/wastland-archive?style=flat-square&label=license)](#license)
+
+**English** · [简体中文](langs/README.zh-CN.md)
+
+[**Download for macOS / Windows**](https://github.com/jacobcui/wastland-archive/releases/latest) · [Quick start](#quick-start--web) · [Plugins](#plugins) · [FAQ](#faq)
+
+</div>
 
 **Version 1.4.0** · [Changelog](CHANGELOG.md)
 
-**Wasteland Archive** is an offline-first, local reading terminal for magazines, PDFs, image folders and local media. The shell only opens the door: every collection is a plugin, and every plugin owns its own data.
+**Wasteland Archive** is an offline-first, local reading terminal for magazines, PDFs, EPUB books, image folders and local media. The shell only opens the door: every collection is a plugin, and every plugin owns its own data.
 
-English | [简体中文](langs/README.zh-CN.md)
+> **Star the repo** ⭐ if a local-first library for your own files is useful to you — it is the main way other people discover it.
 
-![Wasteland Archive home](docs/home-en.png)
+![Wasteland Archive home](docs/home-en.jpg)
 
-![Update dialog](docs/update-dialog.png)
+<details>
+<summary><b>More screenshots</b> — update dialog, readers, media and backgrounds</summary>
+
+![Update dialog](docs/update-dialog.jpg)
+
+</details>
+
+## Why this exists
+
+Cloud readers want your files uploaded and your account signed in. Desktop players want to own your library in a proprietary database. Wasteland Archive does neither:
+
+|  | Wasteland Archive | Cloud readers (Calibre Cloud, Kindle) | Plain desktop players (VLC, Calibre) |
+| --- | --- | --- | --- |
+| **Your files stay put** | ✅ Source files never copied or uploaded | ❌ Uploaded to a third-party account | ✅ Local, but no unified shelf |
+| **Unified shelf** | ✅ Magazines, PDF, EPUB, images, video, audio | ⚠️ Books only | ❌ One app per format |
+| **Works offline** | ✅ Always, that is the point | ❌ Requires an account/network | ✅ |
+| **Video that "just won't play"** | ✅ On-demand HLS transcode | ❌ | ⚠️ Needs manual setup |
+| **Cost** | ✅ Free, MIT-licensed | ⚠️ Subscription / storage tiers | ✅ Free |
 
 ## Highlights
 
@@ -21,6 +53,26 @@ English | [简体中文](langs/README.zh-CN.md)
 - **On-demand media transcode.** Unsupported videos use an in-memory HLS session; ffmpeg runs only for the segments the player requests. Pausing stops further work, and stopping/closing releases the segments.
 - **Wasteland screens.** Original cel-shaded / ink-outline backgrounds ship with the app. Users can upload their own backgrounds to `~/.wasteland_browser/bg_screens`.
 - **Bilingual UI.** Switch between English and 简体中文 from the top bar. Language packs live in `src/i18n/locales`.
+
+## Contents
+
+- [Why this exists](#why-this-exists)
+- [Highlights](#highlights)
+- [Plugins](#plugins) — [MKX archive](#mkx-archive) · [PDF](#pdf-reader) · [EPUB](#epub-reader) · [Images](#image-browser) · [Media](#media)
+- [Wasteland backgrounds](#wasteland-backgrounds)
+- [Quick start — Web](#quick-start--web)
+- [Native macOS app](#native-macos-app)
+- [Windows portable app](#windows-portable-app)
+- [Language packs](#language-packs)
+- [Data locations](#data-locations)
+- [Architecture](#architecture)
+- [Browser support](#browser-support)
+- [Project layout](#project-layout)
+- [FAQ](#faq)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [Privacy](#privacy)
+- [License](#license)
 
 ## Plugins
 
@@ -40,11 +92,11 @@ Downloads are deliberately **serialized**: only one archive job runs at a time, 
 
 ### PDF reader
 
-![PDF reader](docs/pdf-viewer.png)
+![PDF reader](docs/pdf-viewer.jpg)
 
 Sample: [sample10.pdf](https://samplelib.com/pdf/sample10.pdf) from samplelib.com.
 
-![Sample PDF](docs/sample-pdf.png)
+![Sample PDF](docs/sample-pdf.jpg)
 
 ### EPUB reader
 
@@ -72,11 +124,11 @@ to a server. Deleting a book only removes it from the local shelf.
 
 ### Image browser
 
-![Image browser](docs/image-browser.png)
+![Image browser](docs/image-browser.jpg)
 
 ### Media
 
-![Media plugin introduction — sample video](docs/sample-mp4.png)
+![Media plugin introduction — sample video](docs/sample-mp4.jpg)
 
 - **Play history.** The last eight played items are listed with progress; click one to continue from its saved position. A finished item starts from the beginning. The × button removes it from history without deleting the file.
 - **Resume per file.** Switching tracks, leaving the plugin or restarting the app restores the last playback position; a finished file starts from the beginning.
@@ -96,13 +148,18 @@ Sample: [sample-15s.mp4](https://samplelib.com/mp4/sample-15s.mp4) from sampleli
 
 > **Upgrade note for 1.1.8.** The media library index moved from browser IndexedDB to the server. Old browser entries cannot be migrated automatically because browsers hide absolute paths. Click **添加目录路径** once and paste your media root (for example `/Volumes/MYBAK2/Movies`); the server scans it and the library is then shared by every browser.
 
-![Media play history](docs/media-history.png)
+![Media play history](docs/media-history.jpg)
 
-![Add media folder: path or picker](docs/folder-picker.png)
+<details>
+<summary><b>More media screenshots</b> — folder picker, file info, subtitles</summary>
 
-![Media file info and path](docs/media-info.png)
+![Add media folder: path or picker](docs/folder-picker.jpg)
 
-![Video subtitles](docs/media-subtitle.png)
+![Media file info and path](docs/media-info.jpg)
+
+![Video subtitles](docs/media-subtitle.jpg)
+
+</details>
 
 ### Particle visualizer
 
@@ -110,8 +167,8 @@ The particle field reacts to the live low / mid / high frequency bands with a li
 
 Example: local audiobook chapter `book1_chapter01.mp3`.
 
-![Particle visualizer](docs/media-particles.png)
-![Particle visualizer fullscreen](docs/media-particles-fullscreen.png)
+![Particle visualizer](docs/media-particles.jpg)
+![Particle visualizer fullscreen](docs/media-particles-fullscreen.jpg)
 
 ## Wasteland backgrounds
 
@@ -135,11 +192,18 @@ Custom images are stored locally in:
 ~/.wasteland_browser/bg_screens
 ```
 
-![Background picker](docs/background-picker-en.png)
-![Rust Pump background](docs/background-rust-pump.png)
+![Background picker](docs/background-picker-en.jpg)
 
-![Background on an inner PDF page](docs/background-inner-pdf.png)
-![No background option](docs/background-none.png)
+<details>
+<summary><b>More background screenshots</b></summary>
+
+![Rust Pump background](docs/background-rust-pump.jpg)
+
+![Background on an inner PDF page](docs/background-inner-pdf.jpg)
+
+![No background option](docs/background-none.jpg)
+
+</details>
 
 ## Quick start — Web
 
@@ -194,7 +258,7 @@ Both DMGs contain the app plus an **Applications shortcut**. Open the DMG and dr
 - The app is ad-hoc signed, not notarized. If Gatekeeper blocks a downloaded copy, right-click → Open, or run:
   `xattr -dr com.apple.quarantine "废土馆藏.app"`
 
-![Native app](docs/native-app.png)
+![Native app](docs/native-app.jpg)
 
 ## Windows portable app
 
@@ -289,6 +353,54 @@ docs/            Screenshots used by this README
 langs/           Translated READMEs
 ```
 
+## FAQ
+
+**Is this a Calibre replacement?**
+No. Calibre manages and converts a *library*; Wasteland Archive is a *reader and player* for
+files that already sit in folders you control. It does not convert formats or maintain a
+metadata database.
+
+**Do I have to log in?**
+No. Only the MKX magazine plugin has an account, because it syncs a subscriber back-issue
+index. Everything else works with zero sign-in.
+
+**Where are my files?** Exactly where they were. Media and archive sources are never copied
+into `data/` or IndexedDB — the app stores only paths plus playback/reading positions.
+
+**Does it phone home?** The only network calls are the MKX sync you trigger and a background
+GitHub Releases update check (cached 6 hours, disable by not using the update badge).
+
+**Can I use it as a plain folder-based comic/manga reader?**
+Yes — the image browser handles folders with keyboard paging, sorting and a lightbox.
+
+**Why does a video need transcoding?** Browsers only decode a limited codec set. Files outside
+it are remuxed or re-encoded on demand into H.264/AAC HLS segments held in memory.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| macOS says the app "is damaged" or is from an unidentified developer | It is ad-hoc signed, not notarized. Run `xattr -dr com.apple.quarantine "废土馆藏.app"`, or right-click → Open. |
+| Windows SmartScreen warns on first run | The build is unsigned. Choose **More info** → **Run anyway**. |
+| `make up` fails while downloading Node | Install `curl` or `wget` and `tar`, or place a Node 22 build in `.runtime/node` manually. |
+| Port 5178 already in use | Stop the previous server with `make down`, then `make up`. |
+| A video shows "needs transcode" and stalls | Update to 1.4.0+; older builds buffered the whole file. Also confirm `ffmpeg-static` installed during bootstrap. |
+| EPUB opens as an error | The EPUB reader needs `DecompressionStream` (Chrome/Edge 103+, Safari 16.4+, Firefox 113+). |
+| Image folders are "temporary" in Safari/Firefox | Persistent handles need the File System Access API, which is Chromium-only. |
+
+## Contributing
+
+Issues and pull requests are welcome — bug reports, translations and new language packs
+especially.
+
+1. Fork and branch from `main`.
+2. Run `make up` to get a local dev server at <http://127.0.0.1:5178>.
+3. Keep changes scoped; update `CHANGELOG.md` and both READMEs when user-visible.
+4. Open a PR describing the user-visible change.
+
+See [`AGENT.md`](AGENT.md) for the architecture briefing and
+[`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) for the full guide.
+
 ## Privacy
 
 - The main menu never asks for an account.
@@ -296,6 +408,16 @@ langs/           Translated READMEs
 - Local media and archives stay on this machine. The HLS transcoder listens only on `127.0.0.1`.
 - `data/`, `.runtime/`, `node_modules/`, `release/` and native resources are ignored by git.
 
+## License
+
+MIT © Jacob Cui. See [`LICENSE`](LICENSE).
+
 ---
 
+<div align="center">
+
+**If Wasteland Archive is useful to you, [give it a star](https://github.com/jacobcui/wastland-archive/stargazers) ⭐ — it helps others find a local-first alternative.**
+
 Repository: <https://github.com/jacobcui/wastland-archive>
+
+</div>
